@@ -37,7 +37,7 @@ Use a UTF-8 CSV with header `dataset,model,sample_id,final_span`. Use `anchor_id
 
 For archived Main296 extractions use `--spans FILE` in place of `--raw predictions` with columns `model,index0,view,final,legacy`. The last two fields store the primary and earlier parser outputs. Without explicit input, the scorers look for `data/spans.csv` and `benchmarks/spans.csv` respectively. If absent they run checks only. Historical scores require those extractions, which the dataset-only release omits. Choose a fresh output folder for each run.
 
-## Main296 diagnostics for the v51 paper
+## Main296 diagnostics
 
 Run [EviTab_controls.py](EviTab_controls.py) from the repository root with the [EviTab dataset](https://huggingface.co/datasets/sacsak/EviTab). Set `DATA` to the directory containing `DATA_SHA256SUMS`. This command needs no predictions or model access.
 
