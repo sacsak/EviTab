@@ -37,6 +37,26 @@ Use a UTF-8 CSV with header `dataset,model,sample_id,final_span`. Use `anchor_id
 
 For archived Main296 extractions use `--spans FILE` in place of `--raw predictions` with columns `model,index0,view,final,legacy`. The last two fields store the primary and earlier parser outputs. Without explicit input, the scorers look for `data/spans.csv` and `benchmarks/spans.csv` respectively. If absent they run checks only. Historical scores require those extractions, which the dataset-only release omits. Choose a fresh output folder for each run.
 
+## Main296 diagnostics for the v51 paper
+
+Run [EviTab_controls.py](EviTab_controls.py) from the repository root with the [EviTab dataset](https://huggingface.co/datasets/sacsak/EviTab). Set `DATA` to the directory containing `DATA_SHA256SUMS`. This command needs no predictions or model access.
+
+```bash
+DATA=../EviTab_Data
+python EviTab_controls.py --data "$DATA" --code . > controls.json
+```
+
+The JSON report checks the grid-only rule, crossed masks, competing derivations after edits and overlapping answer tolerances. On the released data, the rule classifies 162 of 173 scored masks correctly. On 49 tables with two questions and two masks each, it classifies 98 of 196 combinations correctly. These checks use transcribed tables and exact arithmetic.
+
+To compare systems, supply the complete Main296 predictions described above. Use one of these commands, depending on your input format.
+
+```bash
+python EviTab_controls.py --data "$DATA" --code . --raw predictions > controls_raw.json
+python EviTab_controls.py --data "$DATA" --code . --spans spans.csv > controls_spans.json
+```
+
+The CSV requires `model,index0,view,final` with zero-based indices and 1,480 rows per model. The report separates action and joint correctness, compares shared original successes, and checks grid-stratified gains and scoring sensitivity. Reproducing historical model comparisons requires the corresponding answer extractions. The script leaves the released labels and scorer unchanged.
+
 ## Optional rendering
 
 ```bash
