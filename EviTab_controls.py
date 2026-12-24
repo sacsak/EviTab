@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local diagnostics for EviTab manuscript v51, release v50. Python 3.10+ with assertions.
+"""Local diagnostics for EviTab. Python 3.10+ with assertions.
 
 Examples (pass the *roots* of the two public repositories):
   python EviTab_controls.py --data EviTab_Data
